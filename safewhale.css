@@ -170,3 +170,15 @@
 .whale-diagram-figure img{display:block;width:100%;height:auto;border-radius:10px}
 .whale-diagram-figure figcaption{margin-top:13px;color:var(--muted);font-size:13px;line-height:1.6}
 @media(max-width:650px){.whale-diagram-figure{margin:22px 0 30px;padding:8px;border-radius:12px}.whale-diagram-figure figcaption{padding:0 4px;font-size:12px}}
+
+
+/* Reporter flow screenshots */
+.whale-reporter-screens{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,290px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding:5px 2px 22px;scrollbar-color:#a5c1ba transparent}
+.whale-reporter-screens figure{margin:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 8px 24px #163a340d}
+.whale-reporter-screens figure>a{display:block;background:#f6f8f7}
+.whale-reporter-screens img{display:block;width:100%;height:430px;object-fit:contain;object-position:center top}
+.whale-reporter-screens figcaption{display:flex;flex-direction:column;gap:7px;min-height:140px;padding:19px 20px 21px}
+.whale-reporter-screens figcaption span{color:var(--teal);font:600 11px 'DM Mono',monospace;letter-spacing:.08em}
+.whale-reporter-screens figcaption strong{font-size:17px;letter-spacing:-.04em}
+.whale-reporter-screens figcaption p{margin:0;color:var(--muted);font-size:13px;line-height:1.65;word-break:keep-all}
+@media(max-width:650px){.whale-reporter-screens{grid-auto-columns:minmax(230px,76vw);gap:13px}.whale-reporter-screens img{height:390px}}
