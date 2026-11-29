@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f8f7">
   <title>안전고래 | 오창엽 포트폴리오</title>
   <link rel="stylesheet" href="home.css?v=7">
-  <link rel="stylesheet" href="safewhale.css?v=5">
+  <link rel="stylesheet" href="safewhale.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -47,6 +47,13 @@ GET  /api/v1/admin/reports/{id}/report-file</code></pre></article></div>
         <figure><a href="assets/safewhale/screens/reporter-03-ai-questions.png" target="_blank" rel="noopener noreferrer"><img src="assets/safewhale/screens/reporter-03-ai-questions.png" alt="AI가 위험 상황에 관해 추가 질문을 제시하는 화면" loading="lazy"></a><figcaption><span>03 / AI 질문</span><strong>상황을 더 구체화</strong><p>AI의 맞춤 질문에 답해 신고 내용을 보강합니다.</p></figcaption></figure>
         <figure><a href="assets/safewhale/screens/reporter-04-review-submit.png" target="_blank" rel="noopener noreferrer"><img src="assets/safewhale/screens/reporter-04-review-submit.png" alt="AI가 작성한 신고서를 사용자가 검토하고 수정한 뒤 제출하는 화면" loading="lazy"></a><figcaption><span>04 / 최종 검토</span><strong>신고서 확인과 수정</strong><p>AI 초안을 직접 확인하고 수정한 후 제출합니다.</p></figcaption></figure>
         <figure><a href="assets/safewhale/screens/reporter-05-received.png" target="_blank" rel="noopener noreferrer"><img src="assets/safewhale/screens/reporter-05-received.png" alt="접수 완료된 신고의 사진과 내용을 확인하는 상세 화면" loading="lazy"></a><figcaption><span>05 / 접수 확인</span><strong>접수된 신고 조회</strong><p>제출된 신고의 내용과 접수 상태를 확인합니다.</p></figcaption></figure>
+      </div>
+      <div class="whale-heading whale-screen-heading"><p class="eyebrow">ADMIN SCREENS</p><h2>관리자가 신고를 처리하는 과정</h2><p>접수된 신고를 지도와 목록에서 확인하고, 상세 화면에서 담당 부서·상태·위험도를 관리합니다. 신고 내용은 HWP 문서로 내려받을 수 있습니다. 화면을 옆으로 넘기거나 사진을 눌러 크게 볼 수 있습니다.</p></div>
+      <div class="whale-reporter-screens whale-admin-screens" aria-label="관리자 플로우 실제 화면 4단계">
+        <figure><a href="assets/safewhale/screens/admin-01-report-map.png" target="_blank" rel="noopener noreferrer"><img src="assets/safewhale/screens/admin-01-report-map.png" alt="전체 신고 위치와 고위험 신고 알림을 보여주는 관리자 지도" loading="lazy"></a><figcaption><span>01 / 위치 파악</span><strong>전체 신고 지도</strong><p>지도에서 신고 위치와 새 고위험 신고 알림을 확인합니다.</p></figcaption></figure>
+        <figure><a href="assets/safewhale/screens/admin-02-dashboard.png" target="_blank" rel="noopener noreferrer"><img src="assets/safewhale/screens/admin-02-dashboard.png" alt="신고 건수 요약과 상태별 목록, 부서 및 검색 필터가 있는 관리자 대시보드" loading="lazy"></a><figcaption><span>02 / 목록 관리</span><strong>신고 대시보드</strong><p>상태·담당 부서·검색 조건으로 접수된 신고를 찾습니다.</p></figcaption></figure>
+        <figure><a href="assets/safewhale/screens/admin-03-report-detail.png" target="_blank" rel="noopener noreferrer"><img src="assets/safewhale/screens/admin-03-report-detail.png" alt="신고 사진과 내용, 처리 이력, 담당 부서 재배정과 상태 변경을 보여주는 관리자 상세 화면" loading="lazy"></a><figcaption><span>03 / 상세 처리</span><strong>신고 상세 페이지</strong><p>신고 내용을 검토하고 담당 부서·위험도·처리 상태를 관리합니다.</p></figcaption></figure>
+        <figure><a href="assets/safewhale/screens/admin-04-hwp-document.png" target="_blank" rel="noopener noreferrer"><img src="assets/safewhale/screens/admin-04-hwp-document.png" alt="신고 내용과 현장 사진이 양식에 채워진 HWP 신고 문서" loading="lazy"></a><figcaption><span>04 / 문서화</span><strong>HWP 신고 문서</strong><p>서버의 신고 데이터를 문서 양식에 채워 저장·다운로드합니다.</p></figcaption></figure>
       </div></div></section>
 
     <section id="architecture" class="whale-section whale-section-alt"><div class="wrap"><div class="whale-heading"><p class="eyebrow">02 / ARCHITECTURE</p><h2>현재 구성: Vercel과 단일 EC2</h2><p>프론트엔드는 Vercel에서 제공하고, API·데이터베이스·AI 서버는 한 대의 EC2에서 Docker Compose로 실행합니다. 관리형 데이터베이스와 CDN 없이 EC2 한 대에서 애플리케이션과 PostgreSQL을 함께 운영합니다.</p></div><figure class="whale-diagram-figure"><img src="assets/architecture/safewhale/SafeWhale-current-architecture.png" alt="현재 배포 구조: Vercel 프론트엔드가 단일 EC2의 Nginx를 통해 Spring Boot API와 PostgreSQL, FastAPI AI 서버에 연결됩니다."><figcaption>현재 배포 구조 · Vercel 프론트엔드 + 단일 EC2 · Docker Compose</figcaption></figure><div class="whale-flow-detail"><div><span class="eyebrow">REQUEST PATH</span><h3>외부 API와 내부 서비스 연결</h3><p>브라우저 요청은 HTTPS로 Nginx에 도착합니다. API가 데이터베이스와 AI 서버에 Docker 내부 주소로 연결하며, DB와 AI 컨테이너 포트는 직접 공개하지 않습니다.</p></div><div><span class="eyebrow">PERSISTENCE</span><h3>컨테이너 교체 후 데이터 유지</h3><p>PostgreSQL 데이터와 업로드 파일은 각각 Docker 볼륨에 둡니다. 앱 컨테이너를 새 이미지로 교체해도 신고 데이터와 파일이 컨테이너와 함께 지워지지 않도록 했습니다.</p></div></div>
